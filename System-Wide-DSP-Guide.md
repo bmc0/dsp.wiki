@@ -2,7 +2,7 @@ This is a guide to using dsp as a LADSPA plugin to do system-wide audio processi
 
 ### Install Packages
 
-First, make sure you have git, the base development tools, and dsp's required dependencies installed. For Debian and derivatives, you'll need `build-essential`, `pkg-config`, `git`, `libsndfile-dev`, and `ladspa-sdk`. For Arch Linux, you need the `base-devel` metapackage, `git`, `libsndfile`, and `ladspa`.
+First, make sure you have git, the base development tools, and ladspa_dsp's required dependencies installed. For Debian and derivatives, you'll need `build-essential`, `pkg-config`, `git`, and `ladspa-sdk`. For Arch Linux, you need the `base-devel` metapackage, `git`, and `ladspa`.
 
 If you want to build all the optional effects and codecs have a look at the [Optional Dependencies](/bmc0/dsp/blob/master/README.md#optional-dependencies). If your system splits development packages (like Debian does), make sure you install the `-dev` (or equivalent) packages.
 
@@ -15,16 +15,13 @@ Clone the dsp repository:
 
 ### Build
 
-If you only want the bare-bones LADSPA plugin, run configure manually to disable the FIR effect:
+If you only want the bare-bones LADSPA plugin, run configure manually to disable the FIR effect and the CLI frontend:
 
-    $ ./configure --disable-fftw3
+    $ ./configure --disable-dsp --disable-fftw3
 
-Then build and install only the LADSPA plugin:
+If you want the CLI frontend and all the optional effects (assuming you have their dependencies installed), you can either run `./configure` manually with no options or just let `make` run it for you.
 
-    $ make ladspa_dsp
-    $ sudo make install_ladspa_dsp
-
-If you want the CLI program and all the optional effects (assuming you have their dependencies installed), build and install the standard way:
+Now build and install:
 
     $ make
     $ sudo make install
