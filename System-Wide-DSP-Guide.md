@@ -34,10 +34,11 @@ The LADSPA plugin reads `$XDG_CONFIG_HOME/ladspa_dsp/config` (`$XDG_CONFIG_HOME`
 
 This will apply a simple bass boost. See the [README](/bmc0/dsp/blob/master/README.md#effects) for more information about each effect.
 
-If you want individual control over each channel, you need to set the number of input and output channels. For example, to implement a two-way LR2 crossover at 1.8kHz plus a mono LFE channel crossed at 80Hz (LR4) with a 6-channel soundcard:
+If you want individual control over each channel, you need to set the number of input and output channels. Here is an example configuration for a 6-channel soundcard that implements an LR2 crossover at 1.8kHz plus an LR4 crossover at 80Hz to a mono LFE channel:
 
 	input_channels=2
 	output_channels=6
+	# Output mapping: [Tweeter_left, Tweeter_right, Woofer_left, Woofer_right, LFE, No_connection]
 	effects_chain=remix 0 1 0 1 0,1 . :0,1 mult -1 highpass 1.8k 0.5 :2,3 lowpass 1.8k 0.5 highpass 80 0.7071 highpass 80 0.7071 :4 mult 0.5 lowpass 80 0.7071 lowpass 80 0.7071 :
 
 ### Generating the Effects Chain from a Room EQ Wizard Filter Settings File
@@ -94,7 +95,7 @@ To make PulseAudio load the plugin every time and set `dsp` as the default sink,
 	pacmd load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp
 	set-default-sink dsp
 
-Again, replace `<sinkname>` with the preferred output device. If you want control over each channel, you should specify the number of (output) channels:
+Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
 
 	pacmd load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp channels=<channels>
 
@@ -147,14 +148,31 @@ If you want to use multiple clients with the `dsp` pcm, you can use the `dmix` p
 		}
 	}
 
-If you want control over each channel, you should specify the number of (output) channels:
+If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
 
-	...
-	pcm {
-		type ladspa
-		channels <channels>
-		playback_plugins [{
-	...
+	pcm.dsp {
+		type plug
+		slave {
+			format FLOAT
+			rate unchanged
+			pcm {
+				type ladspa
+				channels <channels>
+				path "/usr/lib/ladspa"
+				playback_plugins [{
+					label "ladspa_dsp"
+				}]
+				slave.pcm {
+					type plug
+					slave {
+						pcm "<hw_device>"
+						rate unchanged
+						channels unchanged
+					}
+				}
+			}
+		}
+	}
 
 ### Notes
 
