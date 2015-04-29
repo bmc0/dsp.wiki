@@ -110,6 +110,7 @@ If you don't use PulseAudio (I don't), you can configure ALSA to load the LADSPA
 			channels unchanged
 			pcm {
 				type ladspa
+				path "/usr/lib/ladspa"
 				playback_plugins [{
 					label "ladspa_dsp"
 				}]
