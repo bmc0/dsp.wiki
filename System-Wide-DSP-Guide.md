@@ -28,7 +28,13 @@ Now build and install:
 
 ### Creating the Configuration File
 
-The LADSPA plugin reads `$XDG_CONFIG_HOME/ladspa_dsp/config` (`$XDG_CONFIG_HOME` defaults to `~/.config`, so the path is usually `~/.config/ladspa_dsp/config`). The README has a [short description](/bmc0/dsp/blob/master/README.md#configuration) of the config format. If you want to apply the same effects to every channel, you only need to specify the effects chain:
+The default search paths for the configuration file are as follows:
+
+* `$XDG_CONFIG_HOME/ladspa_dsp/config`
+* `$HOME/.config/ladspa_dsp/config` (if `$XDG_CONFIG_HOME` is not set)
+* `/etc/ladspa_dsp/config`
+
+The README has a [short description](/bmc0/dsp/blob/master/README.md#configuration) of the config format. If you want to apply the same effects to every channel, you only need to specify the effects chain:
 
 	effects_chain=gain -3.0 lowshelf 90 0.9s +3.0
 
