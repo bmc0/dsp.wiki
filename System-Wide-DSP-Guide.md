@@ -94,11 +94,11 @@ Run this command to make PulseAudio load the LADSPA plugin:
 
 Replace `<sinkname>` with the preferred output device (example: `alsa_output.pci-0000_00_1b.0.analog-stereo`). You can find the device name with `pacmd list-sinks`. Now you can make the `dsp` sink the default. See [this Ask Ubuntu post](http://askubuntu.com/questions/71863/how-to-change-pulseaudio-sink-with-pacmd-set-default-sink-during-playback) for more information about changing the default sink.
 
-To make PulseAudio load the plugin every time and set `dsp` as the default sink, put this in `~/.config/pulse/defualt.pa`:
+To make PulseAudio load the plugin every time and set `dsp` as the default sink, put this in `~/.config/pulse/default.pa`:
 
 	.include /etc/pulse/default.pa
 	
-	pacmd load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp
+	load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp
 	set-default-sink dsp
 
 Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
