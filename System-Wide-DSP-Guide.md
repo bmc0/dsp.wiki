@@ -103,7 +103,7 @@ To make PulseAudio load the plugin every time and set `dsp` as the default sink,
 
 Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
 
-	pacmd load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp channels=<channels>
+	load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp channels=<channels>
 
 ### Configuring ALSA
 
