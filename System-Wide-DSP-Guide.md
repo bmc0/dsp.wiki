@@ -105,6 +105,12 @@ Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp
 
 	load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp channels=<channels>
 
+You'll also probably want to disable remixing in `~/.config/pulse/daemon.conf` if you're controlling each channel to stop pulseaudio from doing anything fancy:
+
+	enable-remixing=no
+
+Starting with version 7.0, pulseaudio enables LFE remixing by default (in other words, it inserts a crossover). The above disables this behavior as well.
+
 ### Configuring ALSA
 
 If you don't use PulseAudio (I don't), you can configure ALSA to load the LADSPA plugin. Put this in `~/.asoundrc`:
