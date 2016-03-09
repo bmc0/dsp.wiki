@@ -146,20 +146,6 @@ Replace `<hw_device>` with the preferred output device. To set the `dsp` pcm as 
 		slave.pcm "dsp"
 	}
 
-If you want to use multiple clients with the `dsp` pcm, you can use the `dmix` plugin instead of `copy`:
-
-	pcm.!default {
-		type dmix
-		ipc_key 321456
-		ipc_key_add_uid true
-		slave {
-			pcm "dsp"
-			format <format>
-			channels 2
-			rate 44100
-		}
-	}
-
 If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
 
 	pcm.dsp {
