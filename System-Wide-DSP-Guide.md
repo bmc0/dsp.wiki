@@ -4,7 +4,7 @@ This is a guide to using dsp as a LADSPA plugin to do system-wide audio processi
 
 First, make sure you have git, the base development tools, and ladspa_dsp's required dependencies installed. For Debian and derivatives, you'll need `build-essential`, `pkg-config`, `git`, and `ladspa-sdk`. For Arch Linux, you need the `base-devel` metapackage, `git`, and `ladspa`.
 
-If you want to build all the optional effects and codecs have a look at the [Optional Dependencies](/bmc0/dsp/blob/master/README.md#optional-dependencies). If your system splits development packages (like Debian does), make sure you install the `-dev` (or equivalent) packages.
+If you want to build all the optional effects and codecs have a look at the [Optional Dependencies](/bmc0/dsp/blob/master/README.md#optional-dependencies). If your OS splits development packages (like Debian does), make sure you install the `-dev` (or equivalent) packages.
 
 ### Getting the Code
 
