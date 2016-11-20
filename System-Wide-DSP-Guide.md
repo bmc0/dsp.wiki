@@ -15,9 +15,9 @@ Clone the dsp repository:
 
 ### Building
 
-If you only want the bare-bones LADSPA plugin, run configure manually to disable the FIR effect and the CLI frontend:
+If you only want the bare-bones LADSPA plugin, run configure manually to disable the convolver effects and the CLI frontend:
 
-	$ ./configure --disable-dsp --disable-fftw3
+	$ ./configure --disable-dsp --disable-fftw3 --disable-zita-convolver
 
 If you want the CLI frontend and all the optional effects (assuming you have their dependencies installed), you can either run `./configure` manually with no options or just let `make` run it for you.
 
