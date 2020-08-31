@@ -49,7 +49,7 @@ If you want individual control over each channel, you need to set the number of 
 
 ### Generating the Effects Chain from a Room EQ Wizard Filter Settings File
 
-The script `scripts/rew_to_dsp.sh` can generate an effects chain from a Room EQ Wizard filter settings file. It currently supports the following filter types: PK, LP, HP, LPQ, HPQ, NO, LS, HS, LS 6dB, HS 6dB, LS 12dB, HS 12dB, and AP. The Equalizer APO style `Preamp:` line is also supported.
+The script `scripts/rew_to_dsp.sh` can generate an effects chain from a Room EQ Wizard filter settings file. It currently supports the following filter types: PK, LP, HP, LPQ, HPQ, NO, LS, HS, LSQ, HSQ, LS 6dB, HS 6dB, LS 12dB, HS 12dB, and AP. The Equalizer APO style `Preamp:` line is also supported.
 
 Let's use the Micca MB42x correction file from http://noaudiophile.com as an example:
 
