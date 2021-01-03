@@ -101,15 +101,9 @@ To make PulseAudio load the plugin every time and set `dsp` as the default sink,
 	load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp
 	set-default-sink dsp
 
-Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp configuration requires control over each channel, you need to set the number of (output) channels:
+Again, replace `<sinkname>` with the preferred output device. If your ladspa_dsp configuration requires control over each channel, you may want to explicitly set the number of (output) channels:
 
 	load-module module-ladspa-sink sink_name=dsp master=<sinkname> plugin=ladspa_dsp label=ladspa_dsp channels=<channels>
-
-You'll also probably want to disable remixing in `~/.config/pulse/daemon.conf` if you're controlling each channel to stop pulseaudio from doing anything fancy:
-
-	enable-remixing=no
-
-Starting with version 7.0, pulseaudio enables LFE remixing by default (in other words, it inserts a crossover). The above disables this behavior as well.
 
 ### Configuring ALSA
 
